@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temple Runner - Endless Adventure Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <!-- Game UI Overlay -->
+        <div class="game-ui">
+            <!-- Score and Stats -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <i class="fas fa-coins"></i>
+                    <span id="score">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-running"></i>
+                    <span id="distance">0m</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    <span id="lives">3</span>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="controls">
+                <div class="control-row">
+                    <button class="control-btn" id="left-btn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <button class="control-btn" id="right-btn">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="control-row">
+                    <button class="control-btn" id="jump-btn">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                    <button class="control-btn" id="slide-btn">
+                        <i class="fas fa-arrow-down"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="screen" id="start-screen">
+            <div class="screen-content">
+                <h1 class="game-title">TEMPLE RUNNER</h1>
+                <p class="game-subtitle">Endless Adventure</p>
+                <div class="menu-buttons">
+                    <button class="menu-btn primary" id="start-btn">
+                        <i class="fas fa-play"></i>
+                        Start Game
+                    </button>
+                    <button class="menu-btn secondary" id="instructions-btn">
+                        <i class="fas fa-info-circle"></i>
+                        Instructions
+                    </button>
+                    <button class="menu-btn secondary" id="settings-btn">
+                        <i class="fas fa-cog"></i>
+                        Settings
+                    </button>
+                </div>
+                <div class="high-score">
+                    <p>High Score: <span id="high-score">0</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div class="screen" id="game-over-screen" style="display: none;">
+            <div class="screen-content">
+                <h2>Game Over!</h2>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="label">Score:</span>
+                        <span class="value" id="final-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Distance:</span>
+                        <span class="value" id="final-distance">0m</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Coins:</span>
+                        <span class="value" id="final-coins">0</span>
+                    </div>
+                </div>
+                <div class="menu-buttons">
+                    <button class="menu-btn primary" id="restart-btn">
+                        <i class="fas fa-redo"></i>
+                        Play Again
+                    </button>
+                    <button class="menu-btn secondary" id="main-menu-btn">
+                        <i class="fas fa-home"></i>
+                        Main Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Screen -->
+        <div class="screen" id="instructions-screen" style="display: none;">
+            <div class="screen-content">
+                <h2>How to Play</h2>
+                <div class="instructions">
+                    <div class="instruction-item">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Move Left</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Move Right</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>Jump</span>
+                    </div>
+                    <div class="instruction-item">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>Slide</span>
+                    </div>
+                </div>
+                <div class="game-objectives">
+                    <h3>Objectives:</h3>
+                    <ul>
+                        <li>Avoid obstacles and stay alive</li>
+                        <li>Collect coins to increase your score</li>
+                        <li>Run as far as possible</li>
+                        <li>Beat your high score!</li>
+                    </ul>
+                </div>
+                <button class="menu-btn primary" id="back-to-menu-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Pause Screen -->
+        <div class="screen" id="pause-screen" style="display: none;">
+            <div class="screen-content">
+                <h2>Game Paused</h2>
+                <div class="menu-buttons">
+                    <button class="menu-btn primary" id="resume-btn">
+                        <i class="fas fa-play"></i>
+                        Resume
+                    </button>
+                    <button class="menu-btn secondary" id="pause-main-menu-btn">
+                        <i class="fas fa-home"></i>
+                        Main Menu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
